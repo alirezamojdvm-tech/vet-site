@@ -15,6 +15,16 @@ export const citiesData = {
     statCity: "ورامین",
     serviceArea: "دامپزشک در ورامین و خدمت‌رسانی به شهرهای پیشوا، قرچک، پاکدشت و اطراف تهران",
     canonical: "https://vet.hsc-co.ir/varamin",
+    faqs: [
+      {
+        q: "هزینه ویزیت دامپزشک در ورامین چقدر است؟",
+        a: "هزینه ویزیت عمومی حدود ۱۵۰ تا ۳۰۰ هزار تومان است که بسته به نوع خدمت متغیر است.",
+      },
+      {
+        q: "آیا برای بیمه حیوانات خانگی در ورامین نیاز به معاینه اولیه هست؟",
+        a: "بله، برای بیمه کردن حیوان خانگی، معاینه اولیه و تکمیل فرم سلامت ضروری است.",
+      },
+    ],
     localContent: `
       <div class="city-special-content">
         <div style="background: linear-gradient(135deg, #e8f4fb 0%, #d4e8f5 100%); border-radius: 20px; padding: 30px; margin-bottom: 30px; border-right: 6px solid #0a4a6c;">
@@ -112,18 +122,6 @@ export const citiesData = {
           </h3>
           <p style="font-size: 15px; line-height: 1.8; color: #2c3e50;">برای دریافت مشاوره و نوبت‌دهی در ورامین، با شماره <strong style="color: #0a4a6c; font-size: 18px;">۰۹۰۲۵۴۷۲۹۲۹</strong> تماس بگیرید یا از فرم زیر استفاده کنید. پاسخگویی در سریع‌ترین زمان ممکن.</p>
         </div>
-
-        <h3 style="font-size: 20px; color: #0a4a6c; margin: 30px 0 20px 0; display: flex; align-items: center; gap: 10px;">
-          <span style="font-size: 28px;">❓</span> سوالات متداول درباره دامپزشکی در ورامین
-        </h3>
-        <div style="background: #f8fafc; border-radius: 16px; padding: 20px 24px; margin-bottom: 12px; border-right: 4px solid #2ecc71;">
-          <div style="font-weight: 700; color: #0a4a6c; font-size: 15px;">سوال: هزینه ویزیت دامپزشک در ورامین چقدر است؟</div>
-          <div style="font-size: 14.5px; color: #4a5a6a; line-height: 1.8; margin-top: 4px;">پاسخ: هزینه ویزیت عمومی حدود ۱۵۰ تا ۳۰۰ هزار تومان است که بسته به نوع خدمت متغیر است.</div>
-        </div>
-        <div style="background: #f8fafc; border-radius: 16px; padding: 20px 24px; margin-bottom: 12px; border-right: 4px solid #2ecc71;">
-          <div style="font-weight: 700; color: #0a4a6c; font-size: 15px;">سوال: آیا برای بیمه حیوانات خانگی در ورامین نیاز به معاینه اولیه هست؟</div>
-          <div style="font-size: 14.5px; color: #4a5a6a; line-height: 1.8; margin-top: 4px;">پاسخ: بله، برای بیمه کردن حیوان خانگی، معاینه اولیه و تکمیل فرم سلامت ضروری است.</div>
-        </div>
       </div>
     `
   },
@@ -141,6 +139,12 @@ export const citiesData = {
     statCity: "پیشوا",
     serviceArea: "دامپزشک در پیشوا و خدمت‌رسانی به شهرهای ورامین، قرچک، پاکدشت و اطراف تهران",
     canonical: "https://vet.hsc-co.ir/pishva",
+    faqs: [
+      {
+        q: "هزینه مشاوره دامپزشکی در دامداری‌های پیشوا چقدر است؟",
+        a: "هزینه مشاوره بر اساس تعداد دام و نوع خدمات تعیین می‌شود. لطفاً تماس بگیرید تا قیمت دقیق را اعلام کنیم.",
+      },
+    ],
     localContent: `
       <div class="city-special-content">
         <div style="background: linear-gradient(135deg, #e8f4fb 0%, #d4e8f5 100%); border-radius: 20px; padding: 30px; margin-bottom: 30px; border-right: 6px solid #0a4a6c;">
@@ -234,14 +238,6 @@ export const citiesData = {
           </h3>
           <p style="font-size: 15px; line-height: 1.8; color: #2c3e50;">برای مشاوره دامپزشکی و خدمات ایمنی مواد غذایی در پیشوا، با شماره <strong style="color: #0a4a6c; font-size: 18px;">۰۹۰۲۵۴۷۲۹۲۹</strong> تماس بگیرید.</p>
         </div>
-
-        <h3 style="font-size: 20px; color: #0a4a6c; margin: 30px 0 20px 0; display: flex; align-items: center; gap: 10px;">
-          <span style="font-size: 28px;">❓</span> سوالات متداول دامداران پیشوا
-        </h3>
-        <div style="background: #f8fafc; border-radius: 16px; padding: 20px 24px; margin-bottom: 12px; border-right: 4px solid #2ecc71;">
-          <div style="font-weight: 700; color: #0a4a6c; font-size: 15px;">سوال: هزینه مشاوره دامپزشکی در دامداری‌های پیشوا چقدر است؟</div>
-          <div style="font-size: 14.5px; color: #4a5a6a; line-height: 1.8; margin-top: 4px;">پاسخ: هزینه مشاوره بر اساس تعداد دام و نوع خدمات تعیین می‌شود. لطفاً تماس بگیرید تا قیمت دقیق را اعلام کنیم.</div>
-        </div>
       </div>
     `
   },
@@ -259,6 +255,12 @@ export const citiesData = {
     statCity: "قرچک",
     serviceArea: "دامپزشک در قرچک و خدمت‌رسانی به شهرهای ورامین، پیشوا، پاکدشت و اطراف تهران",
     canonical: "https://vet.hsc-co.ir/qarchak",
+    faqs: [
+      {
+        q: "آیا برای بیمه حیوانات خانگی در قرچک نیاز به مدارک خاصی هست؟",
+        a: "بله، کارت واکسیناسیون حیوان و مدارک شناسایی صاحب حیوان لازم است.",
+      },
+    ],
     localContent: `
       <div class="city-special-content">
         <div style="background: linear-gradient(135deg, #e8f4fb 0%, #d4e8f5 100%); border-radius: 20px; padding: 30px; margin-bottom: 30px; border-right: 6px solid #0a4a6c;">
@@ -352,14 +354,6 @@ export const citiesData = {
           </h3>
           <p style="font-size: 15px; line-height: 1.8; color: #2c3e50;">برای دریافت خدمات دامپزشکی و بیمه حیوانات خانگی در قرچک، با شماره <strong style="color: #0a4a6c; font-size: 18px;">۰۹۰۲۵۴۷۲۹۲۹</strong> تماس بگیرید.</p>
         </div>
-
-        <h3 style="font-size: 20px; color: #0a4a6c; margin: 30px 0 20px 0; display: flex; align-items: center; gap: 10px;">
-          <span style="font-size: 28px;">❓</span> سوالات متداول در قرچک
-        </h3>
-        <div style="background: #f8fafc; border-radius: 16px; padding: 20px 24px; margin-bottom: 12px; border-right: 4px solid #2ecc71;">
-          <div style="font-weight: 700; color: #0a4a6c; font-size: 15px;">سوال: آیا برای بیمه حیوانات خانگی در قرچک نیاز به مدارک خاصی هست؟</div>
-          <div style="font-size: 14.5px; color: #4a5a6a; line-height: 1.8; margin-top: 4px;">پاسخ: بله، کارت واکسیناسیون حیوان و مدارک شناسایی صاحب حیوان لازم است.</div>
-        </div>
       </div>
     `
   },
@@ -377,6 +371,16 @@ export const citiesData = {
     statCity: "پاکدشت",
     serviceArea: "دامپزشک در پاکدشت و خدمت‌رسانی به شهرهای ورامین، پیشوا، قرچک و اطراف تهران",
     canonical: "https://vet.hsc-co.ir/pakdasht",
+    faqs: [
+      {
+        q: "آیا خدمات دامپزشکی در پاکدشت به صورت شبانه‌روزی ارائه می‌شود؟",
+        a: "خدمات اورژانسی و ویژه با هماهنگی قبلی در تمام ساعات شبانه‌روز ارائه می‌شود.",
+      },
+      {
+        q: "آیا بیمه حیوانات خانگی در پاکدشت برای همه نژادها قابل ارائه است؟",
+        a: "بله، بیمه حیوانات خانگی برای تمام نژادهای سگ و گربه قابل ارائه است.",
+      },
+    ],
     localContent: `
       <div class="city-special-content">
         <div style="background: linear-gradient(135deg, #e8f4fb 0%, #d4e8f5 100%); border-radius: 20px; padding: 30px; margin-bottom: 30px; border-right: 6px solid #0a4a6c;">
@@ -473,18 +477,6 @@ export const citiesData = {
             <span style="font-size: 28px;">📞</span> تماس با دامپزشک در پاکدشت
           </h3>
           <p style="font-size: 15px; line-height: 1.8; color: #2c3e50;">برای دریافت مشاوره و نوبت‌دهی در پاکدشت، با شماره <strong style="color: #0a4a6c; font-size: 18px;">۰۹۰۲۵۴۷۲۹۲۹</strong> تماس بگیرید یا از فرم زیر استفاده کنید.</p>
-        </div>
-
-        <h3 style="font-size: 20px; color: #0a4a6c; margin: 30px 0 20px 0; display: flex; align-items: center; gap: 10px;">
-          <span style="font-size: 28px;">❓</span> سوالات متداول در پاکدشت
-        </h3>
-        <div style="background: #f8fafc; border-radius: 16px; padding: 20px 24px; margin-bottom: 12px; border-right: 4px solid #2ecc71;">
-          <div style="font-weight: 700; color: #0a4a6c; font-size: 15px;">سوال: آیا خدمات دامپزشکی در پاکدشت به صورت شبانه‌روزی ارائه می‌شود؟</div>
-          <div style="font-size: 14.5px; color: #4a5a6a; line-height: 1.8; margin-top: 4px;">پاسخ: خدمات اورژانسی و ویژه با هماهنگی قبلی در تمام ساعات شبانه‌روز ارائه می‌شود.</div>
-        </div>
-        <div style="background: #f8fafc; border-radius: 16px; padding: 20px 24px; margin-bottom: 12px; border-right: 4px solid #2ecc71;">
-          <div style="font-weight: 700; color: #0a4a6c; font-size: 15px;">سوال: آیا بیمه حیوانات خانگی در پاکدشت برای همه نژادها قابل ارائه است؟</div>
-          <div style="font-size: 14.5px; color: #4a5a6a; line-height: 1.8; margin-top: 4px;">پاسخ: بله، بیمه حیوانات خانگی برای تمام نژادهای سگ و گربه قابل ارائه است.</div>
         </div>
       </div>
     `

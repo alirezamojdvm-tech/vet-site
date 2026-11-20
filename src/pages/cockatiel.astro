@@ -5,14 +5,88 @@ const fullName = "علیرضا محمّدی جعفری";
 const role = "دامپزشک و مشاور ایمنی غذایی";
 const phone = "۰۹۰۲۵۴۷۲۹۲۹";
 const email = "amojdvm@iran.ir";
+const siteUrl = "https://vet.hsc-co.ir";
 
 const pageData = {
   title: "عروس هلندی | راهنمای کامل نگهداری، تغذیه و بیماری‌ها",
   description: "راهنمای کامل نگهداری از عروس هلندی. تغذیه، بیماری‌ها، انواع، آموزش و نکات مراقبتی توسط دکتر جعفری دامپزشک در ورامین.",
   keywords: "عروس هلندی, نگهداری عروس هلندی, تغذیه عروس هلندی, بیماری عروس هلندی, انواع عروس هلندی",
   canonical: "https://vet.hsc-co.ir/cockatiel",
+  ogImage: "https://vet.hsc-co.ir/og/cockatiel.jpg",
   heroBadge: "🦜 عروس هلندی",
   heroTitle: "عروس هلندی",
+};
+
+// FAQ — یک منبع واحد برای نمایش و Schema
+const faqs = [
+  {
+    q: "آیا عروس هلندی می‌تواند حرف بزند؟",
+    a: "بله، عروس هلندی‌ها قادر به تقلید صدا و کلمات هستند، اما بهتر از طوطی‌های بزرگ نیستند.",
+  },
+  {
+    q: "آیا عروس هلندی نیاز به واکسیناسیون دارد؟",
+    a: "بله، واکسیناسیون منظم برای پیشگیری از بیماری‌های عفونی ضروری است.",
+  },
+  {
+    q: "آیا بیمه حیوانات خانگی برای عروس هلندی وجود دارد؟",
+    a: "بله، برخی بیمه‌نامه‌ها پرندگان زینتی را نیز پوشش می‌دهند.",
+  },
+];
+
+// JSON-LD: FAQPage
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+// JSON-LD: BreadcrumbList
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "خانه",
+      item: siteUrl,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "عروس هلندی",
+      item: pageData.canonical,
+    },
+  ],
+};
+
+// JSON-LD: Article
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: pageData.title,
+  description: pageData.description,
+  image: pageData.ogImage,
+  author: {
+    "@type": "Person",
+    name: fullName,
+    jobTitle: role,
+  },
+  publisher: {
+    "@type": "Organization",
+    name: `دکتر ${fullName}`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${siteUrl}/images/avatar.jpg`,
+    },
+  },
+  mainEntityOfPage: pageData.canonical,
+  datePublished: "2026-01-01",
+  dateModified: new Date().toISOString().split('T')[0],
 };
 ---
 
@@ -25,16 +99,37 @@ const pageData = {
     <meta name="description" content={pageData.description} />
     <meta name="keywords" content={pageData.keywords} />
     <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0a4a6c" />
+    <meta name="geo.region" content="IR-23" />
+    <meta name="geo.placename" content="ورامین" />
+
+    <!-- Open Graph -->
     <meta property="og:title" content={pageData.title} />
     <meta property="og:description" content={pageData.description} />
     <meta property="og:url" content={pageData.canonical} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="article" />
     <meta property="og:locale" content="fa_IR" />
+    <meta property="og:site_name" content={`دکتر ${fullName}`} />
+    <meta property="og:image" content={pageData.ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageData.title} />
+    <meta name="twitter:description" content={pageData.description} />
+    <meta name="twitter:image" content={pageData.ogImage} />
+
     <link rel="canonical" href={pageData.canonical} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
       :root {
@@ -361,20 +456,71 @@ const pageData = {
         line-height: 1.6;
         margin: 0;
       }
+
+      /* FAQ accordion */
       .faq-item {
         background: var(--bg);
         border-radius: 12px;
-        padding: 16px 20px;
         margin-bottom: 12px;
+        border: 1px solid rgba(10, 74, 108, 0.06);
+        overflow: hidden;
+        transition: var(--transition);
       }
-      .faq-item strong {
+      .faq-item[open] { border-color: rgba(10,74,108,0.18); box-shadow: 0 4px 16px rgba(10,74,108,0.08); }
+      .faq-item summary {
+        padding: 16px 20px;
+        cursor: pointer;
+        font-weight: 700;
         color: var(--primary);
+        font-size: 14.5px;
+        list-style: none;
+        position: relative;
+        padding-left: 44px;
       }
-      .faq-item p {
+      .faq-item summary::-webkit-details-marker { display: none; }
+      .faq-item summary::after {
+        content: '+';
+        position: absolute;
+        left: 18px; top: 50%;
+        transform: translateY(-50%);
+        font-size: 20px; font-weight: 400;
+        color: var(--primary-mid);
+        transition: var(--transition);
+      }
+      .faq-item[open] summary::after { content: '−'; }
+      .faq-item .answer {
+        padding: 0 20px 16px 20px;
         font-size: 14px;
         color: var(--text-mid);
-        margin: 4px 0 0 0;
+        line-height: 1.8;
       }
+
+      /* Related links */
+      .related-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .related-links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 18px;
+        background: var(--primary-light);
+        color: var(--primary);
+        border-radius: 24px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        transition: var(--transition);
+      }
+      .related-links a:hover {
+        background: var(--primary);
+        color: #fff;
+        transform: translateY(-2px);
+      }
+
       .footer {
         text-align: center;
         font-size: 13.5px;
@@ -565,7 +711,7 @@ const pageData = {
         </p>
         <div class="cta-group">
           <a href="#consult" class="btn-primary">📋 مشاوره تخصصی</a>
-          <a href="tel:09025472929" class="btn-secondary">📞 تماس با دامپزشک</a>
+          <a href={`tel:${phone}`} class="btn-secondary">📞 تماس با دامپزشک</a>
         </div>
       </section>
 
@@ -697,19 +843,27 @@ const pageData = {
       </section>
 
       <!-- سوالات متداول -->
-      <section class="card">
+      <section class="card" id="faq">
         <div class="section-label">❓ سوالات متداول</div>
-        <div class="faq-item">
-          <strong>سوال: آیا عروس هلندی می‌تواند حرف بزند؟</strong>
-          <p>بله، عروس هلندی‌ها قادر به تقلید صدا و کلمات هستند، اما بهتر از طوطی‌های بزرگ نیستند.</p>
-        </div>
-        <div class="faq-item">
-          <strong>سوال: آیا عروس هلندی نیاز به واکسیناسیون دارد؟</strong>
-          <p>بله، واکسیناسیون منظم برای پیشگیری از بیماری‌های عفونی ضروری است.</p>
-        </div>
-        <div class="faq-item">
-          <strong>سوال: آیا بیمه حیوانات خانگی برای عروس هلندی وجود دارد؟</strong>
-          <p>بله، برخی بیمه‌نامه‌ها پرندگان زینتی را نیز پوشش می‌دهند.</p>
+        {faqs.map((f) => (
+          <details class="faq-item">
+            <summary>{f.q}</summary>
+            <div class="answer">{f.a}</div>
+          </details>
+        ))}
+      </section>
+
+      <!-- مطالب مرتبط -->
+      <section class="card">
+        <div class="section-label">🔗 مطالب مرتبط</div>
+        <div class="related-links">
+          <a href="/cockatiel-diseases">🧬 بیماری عروس هلندی</a>
+          <a href="/bird-vet">🩺 دامپزشک پرندگان</a>
+          <a href="/macaw">🦜 نگهداری طوطی ماکائو</a>
+          <a href="/emergency-pet">🚑 اورژانس حیوانات</a>
+          <a href="/pet-insurance">🛡️ بیمه حیوانات خانگی</a>
+          <a href="/zoonotic-diseases">⚠️ بیماری‌های مشترک انسان و حیوان</a>
+          <a href="/vet-qa">❓ پرسش و پاسخ دامپزشکی</a>
         </div>
       </section>
 
@@ -756,6 +910,7 @@ const pageData = {
         </div>
         <p>📞 <a href={`tel:${phone}`}>{phone}</a> &nbsp;|&nbsp; ✉️ <a href={`mailto:${email}`}>{email}</a></p>
         <p style="margin-top:6px; font-size:13px;">عروس هلندی | راهنمای کامل نگهداری و مراقبت</p>
+        <p style="margin-top:6px; font-size:13px;"><a href="/vet-qa">❓ پرسش و پاسخ دامپزشکی</a></p>
         <p style="margin-top:8px; font-size:12.5px; opacity:0.7;">© {new Date().getFullYear()} دکتر {fullName} — تمامی حقوق محفوظ است</p>
       </footer>
     </div>

@@ -15,6 +15,40 @@ export interface Props {
 const { city, fullName, role, vetCode, phone, email, siteUrl, formspreeId } = Astro.props;
 const siteTitle = city.title;
 const siteDescription = city.description;
+
+// FAQ — از city.faqs می‌آید و هم برای نمایش و هم Schema استفاده می‌شود
+const faqs = city.faqs || [];
+
+// JSON-LD: FAQPage
+const faqSchema = faqs.length > 0 ? {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+} : null;
+
+// JSON-LD: BreadcrumbList
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "خانه",
+      item: siteUrl,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: `دامپزشک در ${city.name}`,
+      item: city.canonical,
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -29,16 +63,29 @@ const siteDescription = city.description;
     <meta name="theme-color" content="#0a4a6c" />
     <meta name="geo.region" content="IR-23" />
     <meta name="geo.placename" content={city.name} />
+
+    <!-- Open Graph -->
     <meta property="og:title" content={siteTitle} />
     <meta property="og:description" content={siteDescription} />
     <meta property="og:url" content={city.canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fa_IR" />
+    <meta property="og:site_name" content={`دکتر ${fullName}`} />
+    <meta property="og:image" content={`${siteUrl}/og/${city.slug}.jpg`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={siteTitle} />
+    <meta name="twitter:description" content={siteDescription} />
+    <meta name="twitter:image" content={`${siteUrl}/og/${city.slug}.jpg`} />
+
     <link rel="canonical" href={city.canonical} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    
+
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "VeterinaryCare",
@@ -96,9 +143,16 @@ const siteDescription = city.description;
         ]
       }
     })} />
-    
+
+    <!-- JSON-LD: FAQPage -->
+    {faqSchema && (
+      <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    )}
+
+    <!-- JSON-LD: BreadcrumbList -->
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
     <style>
-      /* تمام استایل‌های قبلی شما - همان کدی که در index.astro داشتید */
       * { margin: 0; padding: 0; box-sizing: border-box; }
       :root {
         --primary: #0a4a6c;
@@ -772,157 +826,157 @@ const siteDescription = city.description;
         }
         .fab-call { animation: none; }
       }
-    
-    /* ===== استایل‌های محتوای اختصاصی شهرها ===== */
-    .city-special-content {
-      margin-top: 20px;
-      padding: 0 4px;
-    }
 
-    .city-special-content h2 {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--primary);
-      margin: 30px 0 16px 0;
-      border-right: 5px solid var(--gold);
-      padding-right: 16px;
-    }
-
-    .city-special-content h3 {
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--text);
-      margin: 24px 0 12px 0;
-    }
-
-    .city-special-content ul {
-      list-style: none;
-      padding: 0;
-      margin: 12px 0 16px 0;
-    }
-
-    .city-special-content ul li {
-      padding: 8px 0 8px 16px;
-      border-bottom: 1px solid rgba(10, 74, 108, 0.06);
-      font-size: 14.5px;
-      line-height: 1.8;
-      position: relative;
-      padding-right: 28px;
-    }
-
-    .city-special-content ul li::before {
-      content: "▸";
-      color: var(--secondary);
-      font-weight: 700;
-      position: absolute;
-      right: 0;
-    }
-
-    .city-special-content ul li:last-child {
-      border-bottom: none;
-    }
-
-    .stats-box {
-      background: var(--primary-light);
-      border-radius: 16px;
-      padding: 20px 24px;
-      margin: 16px 0 20px 0;
-    }
-
-    .stat-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(10, 74, 108, 0.08);
-    }
-
-    .stat-row:last-child {
-      border-bottom: none;
-    }
-
-    .stat-label {
-      font-weight: 600;
-      color: var(--text-mid);
-    }
-
-    .stat-value {
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .testimonials {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin: 16px 0 20px 0;
-    }
-
-    @media (max-width: 700px) {
-      .testimonials {
-        grid-template-columns: 1fr;
+      /* ===== استایل‌های محتوای اختصاصی شهرها ===== */
+      .city-special-content {
+        margin-top: 20px;
+        padding: 0 4px;
       }
-    }
-
-    .testimonial {
-      background: var(--gold-bg);
-      border-radius: 16px;
-      padding: 18px 20px;
-      border-right: 4px solid var(--gold);
-    }
-
-    .testimonial p {
-      font-size: 14px;
-      line-height: 1.8;
-      color: var(--text);
-      font-style: italic;
-    }
-
-    .testimonial .author {
-      display: block;
-      margin-top: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--primary);
-    }
-
-    .city-faq {
-      margin: 24px 0 16px 0;
-    }
-
-    .faq-item {
-      background: var(--bg);
-      border-radius: 12px;
-      padding: 16px 20px;
-      margin-bottom: 12px;
-    }
-
-    .faq-item p {
-      font-size: 14.5px;
-      line-height: 1.8;
-      margin: 4px 0;
-    }
-
-    .faq-item p:first-child {
-      font-weight: 600;
-      color: var(--primary);
-    }
-
-    @media (max-width: 450px) {
       .city-special-content h2 {
-        font-size: 20px;
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--primary);
+        margin: 30px 0 16px 0;
+        border-right: 5px solid var(--gold);
+        padding-right: 16px;
       }
       .city-special-content h3 {
-        font-size: 17px;
+        font-size: 19px;
+        font-weight: 700;
+        color: var(--text);
+        margin: 24px 0 12px 0;
+      }
+      .city-special-content ul {
+        list-style: none;
+        padding: 0;
+        margin: 12px 0 16px 0;
+      }
+      .city-special-content ul li {
+        padding: 8px 0 8px 16px;
+        border-bottom: 1px solid rgba(10, 74, 108, 0.06);
+        font-size: 14.5px;
+        line-height: 1.8;
+        position: relative;
+        padding-right: 28px;
+      }
+      .city-special-content ul li::before {
+        content: "▸";
+        color: var(--secondary);
+        font-weight: 700;
+        position: absolute;
+        right: 0;
+      }
+      .city-special-content ul li:last-child {
+        border-bottom: none;
       }
       .stats-box {
-        padding: 14px 16px;
+        background: var(--primary-light);
+        border-radius: 16px;
+        padding: 20px 24px;
+        margin: 16px 0 20px 0;
       }
       .stat-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(10, 74, 108, 0.08);
       }
-    }
+      .stat-row:last-child {
+        border-bottom: none;
+      }
+      .stat-label {
+        font-weight: 600;
+        color: var(--text-mid);
+      }
+      .stat-value {
+        font-weight: 800;
+        color: var(--primary);
+      }
+      .testimonials {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin: 16px 0 20px 0;
+      }
+      @media (max-width: 700px) {
+        .testimonials {
+          grid-template-columns: 1fr;
+        }
+      }
+      .testimonial {
+        background: var(--gold-bg);
+        border-radius: 16px;
+        padding: 18px 20px;
+        border-right: 4px solid var(--gold);
+      }
+      .testimonial p {
+        font-size: 14px;
+        line-height: 1.8;
+        color: var(--text);
+        font-style: italic;
+      }
+      .testimonial .author {
+        display: block;
+        margin-top: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--primary);
+      }
+      .city-faq {
+        margin: 24px 0 16px 0;
+      }
+      .faq-item {
+        background: var(--bg);
+        border-radius: 12px;
+        margin-bottom: 12px;
+        border: 1px solid rgba(10, 74, 108, 0.06);
+        overflow: hidden;
+        transition: var(--transition);
+      }
+      .faq-item[open] { border-color: rgba(10,74,108,0.18); box-shadow: 0 4px 16px rgba(10,74,108,0.08); }
+      .faq-item summary {
+        padding: 16px 20px;
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--primary);
+        font-size: 14.5px;
+        list-style: none;
+        position: relative;
+        padding-left: 44px;
+      }
+      .faq-item summary::-webkit-details-marker { display: none; }
+      .faq-item summary::after {
+        content: '+';
+        position: absolute;
+        left: 18px; top: 50%;
+        transform: translateY(-50%);
+        font-size: 20px; font-weight: 400;
+        color: var(--primary-mid);
+        transition: var(--transition);
+      }
+      .faq-item[open] summary::after { content: '−'; }
+      .faq-item .answer {
+        padding: 0 20px 16px 20px;
+        font-size: 14px;
+        color: var(--text-mid);
+        line-height: 1.8;
+      }
+      @media (max-width: 450px) {
+        .city-special-content h2 {
+          font-size: 20px;
+        }
+        .city-special-content h3 {
+          font-size: 17px;
+        }
+        .stats-box {
+          padding: 14px 16px;
+        }
+        .stat-row {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 4px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1045,6 +1099,19 @@ const siteDescription = city.description;
         <div set:html={city.localContent} />
       </section>
 
+      <!-- FAQ (نمایش + Schema) -->
+      {faqs.length > 0 && (
+        <section class="card" id="faq">
+          <div class="section-label">❓ سوالات متداول درباره دامپزشکی در {city.name}</div>
+          {faqs.map((f) => (
+            <details class="faq-item">
+              <summary>{f.q}</summary>
+              <div class="answer">{f.a}</div>
+            </details>
+          ))}
+        </section>
+      )}
+
       <!-- CERTIFICATES -->
       <section class="card">
         <div class="section-label">📜 گواهی‌ها و دوره‌ها</div>
@@ -1109,6 +1176,9 @@ const siteDescription = city.description;
         </p>
         <p style="margin-top:6px; font-size:13px;">
           دکتر جعفری دامپزشک در {city.name} | بیمه حیوانات خانگی
+        </p>
+        <p style="margin-top:6px; font-size:13px;">
+          <a href="/vet-qa">❓ پرسش و پاسخ دامپزشکی</a>
         </p>
         <p style="margin-top:8px; font-size:12.5px; opacity:0.7;">
           © {new Date().getFullYear()} دکتر {fullName} — تمامی حقوق محفوظ است

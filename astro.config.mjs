@@ -4,5 +4,5 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://vet.hsc-co.ir',
   integrations: [sitemap()],
-  trailingSlash: 'always',
+  trailingSlash: 'ignore',
 });

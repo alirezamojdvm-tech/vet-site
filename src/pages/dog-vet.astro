@@ -5,14 +5,83 @@ const fullName = "علیرضا محمّدی جعفری";
 const role = "دامپزشک و مشاور ایمنی غذایی";
 const phone = "۰۹۰۲۵۴۷۲۹۲۹";
 const email = "amojdvm@iran.ir";
+const siteUrl = "https://vet.hsc-co.ir";
 
 const pageData = {
   title: "دامپزشک سگ در ورامین | خدمات درمانی و مشاوره سگ",
   description: "دامپزشک سگ در ورامین با بیش از ۱۰ سال تجربه. خدمات درمانی، جراحی، واکسیناسیون، بیمه و مشاوره سگ توسط دکتر جعفری.",
   keywords: "دامپزشک سگ, درمان سگ, واکسیناسیون سگ, جراحی سگ, مشاوره سگ, بیمه سگ, دامپزشک سگ در ورامین",
   canonical: "https://vet.hsc-co.ir/dog-vet",
+  ogImage: "https://vet.hsc-co.ir/og/dog-vet.jpg",
   heroBadge: "🩺 دامپزشک سگ در ورامین",
   heroTitle: "دامپزشک سگ",
+};
+
+// FAQ — یک منبع واحد برای نمایش و Schema
+const faqs = [
+  {
+    q: "چه زمانی باید سگ را نزد دامپزشک ببرم؟",
+    a: "برای واکسیناسیون سالانه، معاینه دوره‌ای هر ۶ ماه، و هر زمان که علائم بیماری دیدید.",
+  },
+  {
+    q: "آیا بیمه سگ هزینه‌های درمانی را پوشش می‌دهد؟",
+    a: "بله، بیمه سگ هزینه‌های درمانی، جراحی و واکسیناسیون را تا سقف مشخص پوشش می‌دهد.",
+  },
+  {
+    q: "هزینه ویزیت دامپزشک سگ چقدر است؟",
+    a: "هزینه ویزیت بسته به نوع خدمات متفاوت است. برای اطلاع دقیق تماس بگیرید.",
+  },
+];
+
+// JSON-LD: FAQPage
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+// JSON-LD: BreadcrumbList
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "خانه",
+      item: siteUrl,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "دامپزشک سگ",
+      item: pageData.canonical,
+    },
+  ],
+};
+
+// JSON-LD: VeterinaryCare
+const businessSchema = {
+  "@context": "https://schema.org",
+  "@type": "VeterinaryCare",
+  name: `دکتر ${fullName}`,
+  description: pageData.description,
+  url: pageData.canonical,
+  telephone: `+98${phone.replace(/[^0-9]/g, '')}`,
+  email,
+  image: pageData.ogImage,
+  priceRange: "$$",
+  areaServed: ["ورامین", "پیشوا", "قرچک", "پاکدشت"],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "ورامین",
+    addressRegion: "تهران",
+    addressCountry: "IR",
+  },
 };
 ---
 
@@ -25,16 +94,37 @@ const pageData = {
     <meta name="description" content={pageData.description} />
     <meta name="keywords" content={pageData.keywords} />
     <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0a4a6c" />
+    <meta name="geo.region" content="IR-23" />
+    <meta name="geo.placename" content="ورامین" />
+
+    <!-- Open Graph -->
     <meta property="og:title" content={pageData.title} />
     <meta property="og:description" content={pageData.description} />
     <meta property="og:url" content={pageData.canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fa_IR" />
+    <meta property="og:site_name" content={`دکتر ${fullName}`} />
+    <meta property="og:image" content={pageData.ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageData.title} />
+    <meta name="twitter:description" content={pageData.description} />
+    <meta name="twitter:image" content={pageData.ogImage} />
+
     <link rel="canonical" href={pageData.canonical} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
+
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
       :root {
@@ -361,20 +451,71 @@ const pageData = {
         line-height: 1.6;
         margin: 0;
       }
+
+      /* FAQ accordion */
       .faq-item {
         background: var(--bg);
         border-radius: 12px;
-        padding: 16px 20px;
         margin-bottom: 12px;
+        border: 1px solid rgba(10, 74, 108, 0.06);
+        overflow: hidden;
+        transition: var(--transition);
       }
-      .faq-item strong {
+      .faq-item[open] { border-color: rgba(10,74,108,0.18); box-shadow: 0 4px 16px rgba(10,74,108,0.08); }
+      .faq-item summary {
+        padding: 16px 20px;
+        cursor: pointer;
+        font-weight: 700;
         color: var(--primary);
+        font-size: 14.5px;
+        list-style: none;
+        position: relative;
+        padding-left: 44px;
       }
-      .faq-item p {
+      .faq-item summary::-webkit-details-marker { display: none; }
+      .faq-item summary::after {
+        content: '+';
+        position: absolute;
+        left: 18px; top: 50%;
+        transform: translateY(-50%);
+        font-size: 20px; font-weight: 400;
+        color: var(--primary-mid);
+        transition: var(--transition);
+      }
+      .faq-item[open] summary::after { content: '−'; }
+      .faq-item .answer {
+        padding: 0 20px 16px 20px;
         font-size: 14px;
         color: var(--text-mid);
-        margin: 4px 0 0 0;
+        line-height: 1.8;
       }
+
+      /* Related links */
+      .related-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .related-links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 18px;
+        background: var(--primary-light);
+        color: var(--primary);
+        border-radius: 24px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        transition: var(--transition);
+      }
+      .related-links a:hover {
+        background: var(--primary);
+        color: #fff;
+        transform: translateY(-2px);
+      }
+
       .footer {
         text-align: center;
         font-size: 13.5px;
@@ -565,7 +706,7 @@ const pageData = {
         </p>
         <div class="cta-group">
           <a href="#consult" class="btn-primary">📋 مشاوره تخصصی</a>
-          <a href="tel:09025472929" class="btn-secondary">📞 تماس با دامپزشک</a>
+          <a href={`tel:${phone}`} class="btn-secondary">📞 تماس با دامپزشک</a>
         </div>
       </section>
 
@@ -671,19 +812,30 @@ const pageData = {
       </section>
 
       <!-- سوالات متداول -->
-      <section class="card">
+      <section class="card" id="faq">
         <div class="section-label">❓ سوالات متداول</div>
-        <div class="faq-item">
-          <strong>سوال: چه زمانی باید سگ را نزد دامپزشک ببرم؟</strong>
-          <p>برای واکسیناسیون سالانه، معاینه دوره‌ای هر ۶ ماه، و هر زمان که علائم بیماری دیدید.</p>
-        </div>
-        <div class="faq-item">
-          <strong>سوال: آیا بیمه سگ هزینه‌های درمانی را پوشش می‌دهد؟</strong>
-          <p>بله، بیمه سگ هزینه‌های درمانی، جراحی و واکسیناسیون را تا سقف مشخص پوشش می‌دهد.</p>
-        </div>
-        <div class="faq-item">
-          <strong>سوال: هزینه ویزیت دامپزشک سگ چقدر است؟</strong>
-          <p>هزینه ویزیت بسته به نوع خدمات متفاوت است. برای اطلاع دقیق تماس بگیرید.</p>
+        {faqs.map((f) => (
+          <details class="faq-item">
+            <summary>{f.q}</summary>
+            <div class="answer">{f.a}</div>
+          </details>
+        ))}
+      </section>
+
+      <!-- مطالب مرتبط -->
+      <section class="card">
+        <div class="section-label">🔗 مطالب مرتبط</div>
+        <div class="related-links">
+          <a href="/dog-diseases">🦠 بیماری‌های سگ</a>
+          <a href="/dog-nutrition">🍎 تغذیه سگ</a>
+          <a href="/dog-spaying">🔬 عقیم‌سازی سگ</a>
+          <a href="/dog-vomiting">🤢 استفراغ سگ</a>
+          <a href="/bloody-diarrhea-dog">🩸 اسهال خونی سگ</a>
+          <a href="/large-dogs">🐕 نژادهای سگ بزرگ</a>
+          <a href="/giant-dogs">🐕‍🦺 نژادهای سگ غول‌پیکر</a>
+          <a href="/emergency-pet">🚑 اورژانس حیوانات</a>
+          <a href="/pet-insurance">🛡️ بیمه حیوانات خانگی</a>
+          <a href="/vet-qa">❓ پرسش و پاسخ دامپزشکی</a>
         </div>
       </section>
 
@@ -734,6 +886,7 @@ const pageData = {
         </div>
         <p>📞 <a href={`tel:${phone}`}>{phone}</a> &nbsp;|&nbsp; ✉️ <a href={`mailto:${email}`}>{email}</a></p>
         <p style="margin-top:6px; font-size:13px;">دامپزشک سگ در ورامین | خدمات تخصصی درمان و مشاوره</p>
+        <p style="margin-top:6px; font-size:13px;"><a href="/vet-qa">❓ پرسش و پاسخ دامپزشکی</a></p>
         <p style="margin-top:8px; font-size:12.5px; opacity:0.7;">© {new Date().getFullYear()} دکتر {fullName} — تمامی حقوق محفوظ است</p>
       </footer>
     </div>
