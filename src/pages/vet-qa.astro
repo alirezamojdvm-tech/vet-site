@@ -882,6 +882,22 @@ const personSchema = {
         </div>
       </section>
 
+      <!-- باکس بیمه حیوانات خانگی (جابه‌جا شده به بالا) -->
+      <a
+        class="promo-card"
+        href={promos[6].url}
+        target="_blank"
+        rel="noopener"
+        style={`--promo-color: ${promos[6].color};`}
+      >
+        <span class="promo-icon" aria-hidden="true">{promos[6].icon}</span>
+        <div class="promo-card-body">
+          <h4>{promos[6].title}</h4>
+          <p>{promos[6].desc}</p>
+        </div>
+        <span class="promo-cta">{promos[6].cta}</span>
+      </a>
+
       <!-- سوالات متداول -->
       <section class="card">
         <div class="section-label">❓ سوالات متداول کاربران</div>
@@ -944,22 +960,6 @@ const personSchema = {
           <p>{promos[5].desc}</p>
         </div>
         <span class="promo-cta">{promos[5].cta}</span>
-      </a>
-
-      <!-- باکس ۷ -->
-      <a
-        class="promo-card"
-        href={promos[6].url}
-        target="_blank"
-        rel="noopener"
-        style={`--promo-color: ${promos[6].color};`}
-      >
-        <span class="promo-icon" aria-hidden="true">{promos[6].icon}</span>
-        <div class="promo-card-body">
-          <h4>{promos[6].title}</h4>
-          <p>{promos[6].desc}</p>
-        </div>
-        <span class="promo-cta">{promos[6].cta}</span>
       </a>
 
       <!-- فرم -->
