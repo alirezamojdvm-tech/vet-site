@@ -861,21 +861,26 @@ const personSchema = {
         </div>
       </div>
 
-      <!-- باکس ۱ -->
-      <a
-        class="promo-card"
-        href={promos[0].url}
-        target="_blank"
-        rel="noopener"
-        style={`--promo-color: ${promos[0].color};`}
-      >
-        <span class="promo-icon" aria-hidden="true">{promos[0].icon}</span>
-        <div class="promo-card-body">
-          <h4>{promos[0].title}</h4>
-          <p>{promos[0].desc}</p>
+      <!-- سکشن متمرکز پرونده پزشکی آنلاین (جابه‌جا شده به بالا) -->
+      <section class="medical-record">
+        <h3>📁 پرونده پزشکی آنلاین — همیشه برای شما</h3>
+        <p>
+          برای حیوان شما <strong>پرونده پزشکی آنلاین</strong> تشکیل می‌شه و
+          <strong>همیشه برای شماست</strong> — سابقه درمان، داروها و توصیه‌ها در یک جا.
+        </p>
+        <div class="record-features">
+          <div class="record-feature">
+            <span class="rf-icon" aria-hidden="true">📋</span>
+            <strong>سابقه درمان</strong>
+            همه ویزیت‌ها و تشخیص‌ها
+          </div>
+          <div class="record-feature">
+            <span class="rf-icon" aria-hidden="true">💊</span>
+            <strong>داروها</strong>
+            نسخه‌ها و دوز مصرف
+          </div>
         </div>
-        <span class="promo-cta">{promos[0].cta}</span>
-      </a>
+      </section>
 
       <!-- سوالات متداول -->
       <section class="card">
@@ -909,28 +914,21 @@ const personSchema = {
         ))}
       </section>
 
-      <!-- سکشن متمرکز پرونده پزشکی آنلاین -->
-      <section class="medical-record">
-        <h3>📁 پرونده پزشکی آنلاین — همیشه برای شما</h3>
-        <p>
-          برای حیوان شما <strong>پرونده پزشکی آنلاین</strong> تشکیل می‌شه و
-          <strong>همیشه برای شماست</strong> — سابقه درمان، داروها و توصیه‌ها در یک جا.
-        </p>
-        <div class="record-features">
-          <div class="record-feature">
-            <span class="rf-icon" aria-hidden="true">📋</span>
-            <strong>سابقه درمان</strong>
-            همه ویزیت‌ها و تشخیص‌ها
-          </div>
-          <div class="record-feature">
-            <span class="rf-icon" aria-hidden="true">💊</span>
-            <strong>داروها</strong>
-            نسخه‌ها و دوز مصرف
-          </div>
+      <!-- باکس خودکار (جابه‌جا شده به پایین) -->
+      <a
+        class="promo-card"
+        href={promos[0].url}
+        target="_blank"
+        rel="noopener"
+        style={`--promo-color: ${promos[0].color};`}
+      >
+        <span class="promo-icon" aria-hidden="true">{promos[0].icon}</span>
+        <div class="promo-card-body">
+          <h4>{promos[0].title}</h4>
+          <p>{promos[0].desc}</p>
         </div>
-      </section>
-
-      <!-- (commit-card تکراری فیلم و عکس حذف شد) -->
+        <span class="promo-cta">{promos[0].cta}</span>
+      </a>
 
       <!-- باکس ۶ -->
       <a
