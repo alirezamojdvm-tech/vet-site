@@ -688,6 +688,62 @@ const personSchema = {
       }
       .commit-card strong { color: var(--text); }
 
+      /* --- باکس ویزیت (قبل از دکمه تماس) --- */
+      .visit-box {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 20px;
+        text-align: right;
+      }
+      .visit-col {
+        background: linear-gradient(135deg, #ffffff 0%, #f8fcff 100%);
+        border: 1px solid rgba(10, 74, 108, 0.08);
+        border-radius: 16px;
+        padding: 16px 18px;
+        box-shadow: 0 4px 14px rgba(10, 74, 108, 0.06);
+      }
+      .visit-col h4 {
+        font-size: 14.5px;
+        font-weight: 800;
+        color: var(--primary);
+        margin: 0 0 6px 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .visit-col p {
+        font-size: 13px;
+        color: var(--text-mid);
+        line-height: 1.8;
+        margin: 0;
+      }
+      .visit-col strong { color: var(--text); }
+      .visit-process {
+        grid-column: 1 / -1;
+        background: var(--gold-bg);
+        border: 1px solid #f5e6a3;
+        border-radius: 16px;
+        padding: 14px 18px;
+        font-size: 13px;
+        color: #5a4a0a;
+        line-height: 1.9;
+      }
+      .visit-process strong { color: #3d3205; }
+      .visit-process a { color: var(--primary); font-weight: 700; text-decoration: none; }
+      .visit-process a:hover { text-decoration: underline; }
+      .visit-note {
+        grid-column: 1 / -1;
+        background: rgba(46, 204, 113, 0.10);
+        border: 1px solid rgba(46, 204, 113, 0.35);
+        border-radius: 16px;
+        padding: 14px 18px;
+        font-size: 13px;
+        color: #14532d;
+        line-height: 1.9;
+      }
+      .visit-note strong { color: #0b3d1f; }
+
       .medical-record {
         background: linear-gradient(160deg, #ffffff 0%, #f4fbff 100%);
         border-radius: var(--r-card);
@@ -856,6 +912,7 @@ const personSchema = {
         .promo-card { flex-direction: column; align-items: flex-start; }
         .promo-grid-2 { grid-template-columns: 1fr; }
         .commit-card { flex-direction: column; }
+        .visit-box { grid-template-columns: 1fr; }
         .medical-record { padding: 20px 16px; }
         .record-features { grid-template-columns: 1fr; }
       }
@@ -904,6 +961,34 @@ const personSchema = {
           دکتر جعفری پاسخگوی سوالات شما درباره <strong>حیوانات خانگی، پرندگان و دام</strong> است.
           مشاوره رایگان و تخصصی در اسرع وقت.
         </p>
+
+        <!-- ویزیت و فرآیند — قبل از دکمه تماس -->
+        <div class="visit-box" aria-label="شرایط ویزیت و فرآیند">
+          <div class="visit-col">
+            <h4>🩺 ویزیت اول — ۱۵۰ هزار تومان</h4>
+            <p>
+              ارزیابی، نسخه و برنامه درمانی + <strong>پرونده پزشکی آنلاین</strong> با شماره اختصاصی.
+            </p>
+          </div>
+          <div class="visit-col">
+            <h4>🔹 ویزیت بعدی — ۹۹ هزار تومان</h4>
+            <p>
+              اگر مشکل جدیدی پیش آمد، چون پرونده‌تان آماده است، ویزیت بعدی فقط <strong>۹۹ هزار تومان</strong> است.
+            </p>
+          </div>
+
+          <div class="visit-note">
+            🔹 <strong>همراهتان هستم ❤️</strong> اگر بعد از نسخه سؤالی داشتید یا در اجرای درمان گیر کردید، پیام بدهید — خودم راهنمایی‌تان می‌کنم. خیالتان راحت باشد؛ تنها نیستید.
+          </div>
+
+          <div class="visit-process">
+            <strong>فرآیند:</strong> بعد از تأیید و پرداخت ← لینک ثبت‌نام پرونده
+            (<a href="https://petinology.hsc-co.ir/" target="_blank" rel="noopener">petinology.hsc-co.ir</a>)
+            را می‌فرستم؛ شما پرونده را می‌سازید و کد پرونده (مثل PET-4821) را برایم می‌فرستید ←
+            ظرف <strong>۳۰ دقیقه</strong>، عکس نسخه مهر شده در همین چت برایتان می‌فرستم و همه در پرونده پزشکی آنلاین ثبت می‌شود.
+          </div>
+        </div>
+
         <div class="cta-group">
           <a href={telLink} class="btn-primary">📞 اول تماس بگیرید — {phoneDisplay}</a>
           <a href={baleLink} class="btn-secondary" target="_blank" rel="noopener">
